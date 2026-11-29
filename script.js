@@ -407,7 +407,7 @@ const historySampleData = [
 const msgLogSampleData = [
   {
     no: 1,
-    time: "2026-11-24 10:31:59.0",
+    time: "2026-11-16 10:31:59.0",
     sec: 19,
     bizCd: "G5",
     bizNm: "일반openAPI전문",
@@ -439,31 +439,31 @@ const msgLogSampleData = [
 
 const inflowSampleData = [
   {
-    prdtCd: "17402",
-    prdtNm: "실손보상 소상공인 풍수해·지진재해보험",
+    prdtCd: "17434",
+    prdtNm: "KB여행취소위약금보상보험",
     reqNo: "RQ2632460876",
-    chId: "",
+    chId: "A17NS24001",
     chNm: "",
-    basis: "17402/08/GP1-",
+    basis: "17402/01/GP1-",
     prog: "",
-    grpNo: "GP17402230103",
-    custNm: "중소기업중앙회",
-    emp: "김담당",
-    channel: "모바일",
+    grpNo: "",
+    custNm: "최태양",
+    emp: "김고조",
+    channel: "온라인",
     details: [
       { seq: 1, reqNo: "RQ2632460876", state: "청약완료", desc: "정상 청약 접수", dt: "2026-06-15", bg: "2026-06-16", end: "2027-06-16", emp: "김담당", inDt: "2026-06-15 10:12:00", modDt: "2026-06-15 10:12:00" }
     ]
   },
   {
-    prdtCd: "17402",
-    prdtNm: "실손보상 소상공인 풍수해·지진재해보험",
+    prdtCd: "17434",
+    prdtNm: "KB여행취소위약금보상보험",
     reqNo: "RQ2632475541",
     chId: "A17NS24001",
-    chNm: "17402 풍수해 넥솔 OPENAPI",
-    basis: "17402/08/GP1-",
+    chNm: "17434 내일투어 OPENAPI",
+    basis: "17434/08/GP1-",
     prog: "GiChSntdAPIDe...",
-    grpNo: "GP17402260102",
-    custNm: "중소기업중앙회",
+    grpNo: "GP17434260102",
+    custNm: "내일투어(주)",
     emp: "이계리",
     channel: "모바일",
     details: [ 
