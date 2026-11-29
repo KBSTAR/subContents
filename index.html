@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일반보험상품관리 - 채널정보/운영정보 시스템</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="win98-window">
+    <!-- 윈도우 타이틀바 -->
+    <header class="win98-titlebar">
+      <div class="title-left">
+        <span class="win-icon">▤</span>
+        <span>일반보험상품관리</span>
+      </div>
+      <div class="title-controls">
+        <button type="button" class="win-btn-ctrl">_</button>
+        <button type="button" class="win-btn-ctrl">□</button>
+        <button type="button" class="win-btn-ctrl">✕</button>
+      </div>
+    </header>
+
+    <!-- 상단 메뉴 스트립 -->
+    <nav class="win98-menubar">
+      <span>계약</span>
+      <span>신계약</span>
+      <span>계약변경</span>
+      <span>인수심사/관리</span>
+      <span>입출금</span>
+      <span>계약조회</span>
+      <span>업무관리</span>
+      <span class="active-menu">대외/채널조회</span>
+      <span>통계지표</span>
+    </nav>
+
+    <!-- 메인 워크스페이스 -->
+    <div class="workspace">
+      <!-- 좌측 트리 사이드바 -->
+      <aside class="sidebar bevel-in" id="sidebar">
+        <div class="tree-group">
+          <div class="tree-header">⊖ 개별상품관리</div>
+          <ul class="tree-list">
+            <li class="tree-item disabled">01.상품 기본정보 설정</li>
+            <li class="tree-item disabled">02.정보군 구성 정보</li>
+            <li class="tree-item disabled">03.목적물 트리구성 정보</li>
+            <li class="tree-item disabled">04.목적물 구성 정보</li>
+            <li class="tree-item disabled">05.담보 구성 정보</li>
+          </ul>
+        </div>
+
+        <div class="tree-group">
+          <div class="tree-header">⊖ 채널정보관리</div>
+          <ul class="tree-list">
+            <li class="tree-item active" data-page="page-channel-master">01.채널원부</li>
+            <li class="tree-item" data-page="page-channel-attr">02.채널관리속성정보</li>
+          </ul>
+        </div>
+
+        <div class="tree-group">
+          <div class="tree-header">⊖ 운영정보관리</div>
+          <ul class="tree-list">
+            <li class="tree-item" data-page="page-change-history">01.변경전후이력관리</li>
+            <li class="tree-item" data-page="page-msg-log">02.채널전문로그관리</li>
+            <li class="tree-item" data-page="page-inflow-path">03.채널유입경로조회</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- 접기/펼치기 구분선 -->
+      <div class="splitter" id="btnToggleSidebar" title="메뉴 접기/펼치기">◀</div>
+
+      <!-- 우측 콘텐츠 영역 -->
+      <main class="content-area">
+        <!-- =========================================================
+             PAGE 1: 01.채널원부
+             ========================================================= -->
+        <section id="page-channel-master" class="page-section active">
+          <!-- 1) 상단 조회 조건 -->
+          <div class="search-bar bevel-out">
+            <div class="search-fields">
+              <label for="searchChannelNm">일반채널관리명</label>
+              <input type="text" id="searchChannelNm" class="win98-input" placeholder="예: KB여행취소, 모바일..." />
+
+              <label for="searchPrdtCd">상품코드</label>
+              <input type="text" id="searchPrdtCd" class="win98-input short" placeholder="예: 17434" />
+            </div>
+            <div class="search-actions">
+              <button type="button" class="win98-btn" id="btnResetMaster">초기화</button>
+              <button type="button" class="win98-btn primary" id="btnSearchMaster">조회</button>
+            </div>
+          </div>
+
+          <!-- 2) 상단 배치: 상품채널관리정보 -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">■ 상품채널관리정보</span>
+              <span class="panel-count" id="masterCount">총 0건</span>
+            </div>
+            <div class="grid-wrapper bevel-in">
+              <table class="win98-grid" id="gridChannelMaster">
+                <thead>
+                  <tr>
+                    <th>일반채널관리ID</th>
+                    <th>일반채널관리명</th>
+                    <th>상품코드</th>
+                    <th>일반채널관리구분코드</th>
+                    <th>일반채널전문관리구분코드</th>
+                    <th>전문관리키값1</th>
+                    <th>전문관리키값2</th>
+                    <th>대표취급자</th>
+                    <th>사용인사원번호</th>
+                    <th>대표계약자고객번호</th>
+                    <th>대표계약자명</th>
+                    <th>그룹계약번호</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="12" class="empty-cell">조회 조건을 입력 후 [조회] 버튼을 눌러주세요.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3) 하단 배치: 상품정보 -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">■ 상품정보</span>
+              <div class="btn-group">
+                <button type="button" class="win98-btn">관리서비스정보</button>
+                <button type="button" class="win98-btn" id="btnNewMaster">신규</button>
+                <button type="button" class="win98-btn" id="btnSaveMaster">저장</button>
+              </div>
+            </div>
+            <div class="form-wrapper bevel-in">
+              <table class="win98-form-table">
+                <tbody>
+                  <tr>
+                    <th>일반채널관리ID</th>
+                    <td><input type="text" id="f_id" class="win98-input full" readonly /></td>
+                    <th>일반채널관리일련번호</th>
+                    <td><input type="text" id="f_seq" class="win98-input full" readonly /></td>
+                  </tr>
+                  <tr>
+                    <th>일반채널관리명</th>
+                    <td><input type="text" id="f_nm" class="win98-input full" /></td>
+                    <th>상품코드</th>
+                    <td><input type="text" id="f_prdtCd" class="win98-input full" /></td>
+                  </tr>
+                  <tr>
+                    <th>일반채널관리구분코드</th>
+                    <td><input type="text" id="f_cfcd" class="win98-input full" /></td>
+                    <th>대표취급자사원번호</th>
+                    <td><input type="text" id="f_hndlr" class="win98-input full" /></td>
+                  </tr>
+                  <tr>
+                    <th>사용인사원번호</th>
+                    <td><input type="text" id="f_empNo" class="win98-input full" /></td>
+                    <th>대표계약자정보</th>
+                    <td class="inline-cell">
+                      <input type="text" id="f_contNm" class="win98-input" />
+                      <input type="text" id="f_contNo" class="win98-input" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>그룹계약번호</th>
+                    <td><input type="text" id="f_grpNo" class="win98-input full" /></td>
+                    <th>적용일자</th>
+                    <td class="inline-cell">
+                      <input type="text" id="f_bgdt" class="win98-input" />
+                      <span>~</span>
+                      <input type="text" id="f_enddt" class="win98-input" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>본인인증참가기관ID</th>
+                    <td><input type="text" id="f_authOrg" class="win98-input full" /></td>
+                    <th>본인인증서비스ID</th>
+                    <td><input type="text" id="f_authSvc" class="win98-input full" /></td>
+                  </tr>
+                  <tr>
+                    <th>이메일발송여부</th>
+                    <td><input type="text" id="f_emailYn" class="win98-input short" /></td>
+                    <th>카카오톡발송여부</th>
+                    <td><input type="text" id="f_kakaoYn" class="win98-input short" /></td>
+                  </tr>
+                  <tr>
+                    <th>카카오톡발송서식코드</th>
+                    <td><input type="text" id="f_kakaoForm" class="win98-input full" /></td>
+                    <th>발송서식코드</th>
+                    <td><input type="text" id="f_sendForm" class="win98-input full" /></td>
+                  </tr>
+                  <tr>
+                    <th>발송자명</th>
+                    <td><input type="text" id="f_sender" class="win98-input full" /></td>
+                    <th>발송자도메인명</th>
+                    <td><input type="text" id="f_domain" class="win98-input full" /></td>
+                  </tr>
+                  <tr>
+                    <th>메일제목명</th>
+                    <td><input type="text" id="f_mailTitle" class="win98-input full" /></td>
+                    <th>전문관리구분코드</th>
+                    <td><input type="text" id="f_msgCfcd" class="win98-input short" /></td>
+                  </tr>
+                  <tr>
+                    <th>전문관리키값1</th>
+                    <td><input type="text" id="f_key1" class="win98-input short" /></td>
+                    <th>전문관리키값2</th>
+                    <td><input type="text" id="f_key2" class="win98-input short" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2: 02.채널관리속성정보
+             ========================================================= -->
+        <section id="page-channel-attr" class="page-section">
+          <div class="search-bar bevel-out">
+            <div class="search-fields">
+              <label>채널관리ID</label>
+              <select class="win98-select" id="attrChannelSelect">
+                <option value="A16NT26002">KB여행취소위약금보상보험 : A16NT26002</option>
+                <option value="M15KB22001">KB골프모바일 : M15KB22001</option>
+              </select>
+            </div>
+            <div class="search-actions">
+              <button type="button" class="win98-btn" id="btnResetAttr">초기화</button>
+              <button type="button" class="win98-btn primary" id="btnSearchAttr">조회</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">■ 일반채널정합성항목값정보</span>
+              <div class="btn-group">
+                <button type="button" class="win98-btn">행추가</button>
+                <button type="button" class="win98-btn">행삭제</button>
+                <button type="button" class="win98-btn">저장</button>
+              </div>
+            </div>
+            <div class="grid-wrapper small bevel-in">
+              <table class="win98-grid" id="gridAttr1">
+                <thead>
+                  <tr>
+                    <th>선택</th>
+                    <th>일반채널관리ID</th>
+                    <th>일반채널속성구분코드</th>
+                    <th>적용시작일자</th>
+                    <th>적용종료일자</th>
+                    <th>속성일련번호</th>
+                    <th>상품계약항목ID</th>
+                    <th>섹션코드</th>
+                    <th>목적물유형코드</th>
+                    <th>가입물건코드</th>
+                    <th>담보코드</th>
+                    <th>정합성항목값</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="12" class="empty-cell">조회 조건을 선택 후 [조회] 버튼을 눌러주세요.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">■ 일반채널개별코드정보</span>
+              <div class="btn-group">
+                <button type="button" class="win98-btn">행추가</button>
+                <button type="button" class="win98-btn">행삭제</button>
+                <button type="button" class="win98-btn">저장</button>
+              </div>
+            </div>
+            <div class="grid-wrapper tiny bevel-in">
+              <table class="win98-grid" id="gridAttr2">
+                <thead>
+                  <tr>
+                    <th>선택</th>
+                    <th>일반채널관리ID</th>
+                    <th>목적물유형코드</th>
+                    <th>일반개별코드유형구분코드</th>
+                    <th>개별업무코드</th>
+                    <th>적용시작일자</th>
+                    <th>적용종료일자</th>
+                    <th>판매플랜코드</th>
+                    <th>판매플랜유형코드</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="9" class="empty-cell">조회된 데이터가 없습니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">■ 일반채널목적물유형정보</span>
+              <div class="btn-group">
+                <button type="button" class="win98-btn">행추가</button>
+                <button type="button" class="win98-btn">행삭제</button>
+                <button type="button" class="win98-btn">저장</button>
+              </div>
+            </div>
+            <div class="grid-wrapper tiny bevel-in">
+              <table class="win98-grid" id="gridAttr3">
+                <thead>
+                  <tr>
+                    <th>선택</th>
+                    <th>일반채널관리ID</th>
+                    <th>섹션코드</th>
+                    <th>목적물유형코드</th>
+                    <th>적용시작일자</th>
+                    <th>적용종료일자</th>
+                    <th>판매플랜유형코드</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="7" class="empty-cell">조회된 데이터가 없습니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3: 01.변경전후이력관리
+             ========================================================= -->
+        <section id="page-change-history" class="page-section">
+          <div class="search-bar bevel-out">
+            <div class="search-fields">
+              <label>테이블명</label>
+              <input type="text" id="searchHistTable" class="win98-input" placeholder="예: GENAL" />
+              <label>기준일자</label>
+              <input type="date" id="searchHistBgdt" class="win98-input" value="2026-11-01" />
+              <span>~</span>
+              <input type="date" id="searchHistEnddt" class="win98-input" value="2026-11-25" />
+              <label>사원번호</label>
+              <input type="text" id="searchHistEmp" class="win98-input short" />
+            </div>
+            <div class="search-actions">
+              <button type="button" class="win98-btn" id="btnResetHist">초기화</button>
+              <button type="button" class="win98-btn primary" id="btnSearchHist">조회</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="grid-wrapper bevel-in">
+              <table class="win98-grid" id="gridHistory">
+                <thead>
+                  <tr>
+                    <th>테이블명</th>
+                    <th>변경일자</th>
+                    <th>변경구분</th>
+                    <th>이전정보값</th>
+                    <th>이후정보값</th>
+                    <th>수정자</th>
+                    <th>수정일시</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="7" class="empty-cell">조회 조건을 입력 후 [조회] 버튼을 눌러주세요.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">■ 변경기준값</span></div>
+            <textarea id="histKeyBox" class="win98-textarea small bevel-in" readonly></textarea>
+          </div>
+
+          <div class="split-2col">
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title">■ 이전정보</span></div>
+              <textarea id="histBeforeBox" class="win98-textarea bevel-in" readonly></textarea>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title">■ 이후정보</span></div>
+              <textarea id="histAfterBox" class="win98-textarea bevel-in" readonly></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4: 02.채널전문로그관리
+             ========================================================= -->
+        <section id="page-msg-log" class="page-section">
+          <div class="search-bar bevel-out">
+            <div class="search-fields">
+              <label>대외연계업무종류코드</label>
+              <select class="win98-select" id="selBizType">
+                <option value="">전체</option>
+                <option value="G5">G5 : 일반openAPI전문</option>
+                <option value="01">01 : TM업무</option>
+                <option value="94">94 : IBK완전고객전문관리</option>
+              </select>
+              <label>전문코드</label>
+              <select class="win98-select" id="selMsgCode">
+                <option value="">전체</option>
+                <option value="00239">00239 : 투어패키지_항공권취소위약금</option>
+                <option value="00232">00232 : 배상API풍수해 데이터</option>
+                <option value="00002">00002 : 근재보험할인할증율조회</option>
+              </select>
+              <label>송수신일자</label>
+              <input type="date" class="win98-input" value="2026-11-24" />
+              <span>~</span>
+              <input type="date" class="win98-input" value="2026-11-25" />
+              <label>상태</label>
+              <select class="win98-select short" id="selLogStatus">
+                <option value="">전체</option>
+                <option value="정상">정상</option>
+                <option value="오류">오류</option>
+              </select>
+            </div>
+            <div class="search-actions">
+              <button type="button" class="win98-btn" id="btnResetLog">초기화</button>
+              <button type="button" class="win98-btn primary" id="btnSearchLog">조회</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="grid-wrapper small bevel-in">
+              <table class="win98-grid" id="gridMsgLog">
+                <thead>
+                  <tr>
+                    <th>순번</th>
+                    <th>입력일시</th>
+                    <th>수행시간(s)</th>
+                    <th>대외연계업무종류코드명</th>
+                    <th>전문코드명</th>
+                    <th>자료송수신일자</th>
+                    <th>데이터일련번호</th>
+                    <th>데이터식별번호</th>
+                    <th>상태코드</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="9" class="empty-cell">조회 조건을 입력 후 [조회] 버튼을 눌러주세요.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="split-2col">
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title">■ 송수신 DATA</span></div>
+              <textarea id="logReqBox" class="win98-textarea tall bevel-in" readonly></textarea>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title">■ 결과 DATA</span></div>
+              <textarea id="logResBox" class="win98-textarea tall bevel-in" readonly></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 5: 03.채널유입경로조회
+             ========================================================= -->
+        <section id="page-inflow-path" class="page-section">
+          <div class="search-bar bevel-out">
+            <div class="search-fields">
+              <label>상품코드</label>
+              <input type="text" id="searchInflowPrdt" class="win98-input short" placeholder="예: 17402" />
+              <label>청약년월</label>
+              <input type="date" class="win98-input" value="2026-06-01" />
+              <span>~</span>
+              <input type="date" class="win98-input" value="2026-09-01" />
+              <label>청약번호</label>
+              <input type="text" id="searchInflowReqNo" class="win98-input" placeholder="예: RQ263..." />
+            </div>
+            <div class="search-actions">
+              <button type="button" class="win98-btn" id="btnResetInflow">초기화</button>
+              <button type="button" class="win98-btn primary" id="btnSearchInflow">조회</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">■ 상품별 채널유입경로 정보</span></div>
+            <div class="grid-wrapper small bevel-in">
+              <table class="win98-grid" id="gridInflowMain">
+                <thead>
+                  <tr>
+                    <th>상품코드</th>
+                    <th>상품명</th>
+                    <th>대표청약번호</th>
+                    <th>채널관리ID</th>
+                    <th>채널관리ID명</th>
+                    <th>채널유입근거</th>
+                    <th>호출프로그램</th>
+                    <th>그룹계약번호</th>
+                    <th>고객명</th>
+                    <th>입력자</th>
+                    <th>판매채널</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="11" class="empty-cell">조회 조건을 입력 후 [조회] 버튼을 눌러주세요.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">■ 청약 채널유입 상세정보</span></div>
+            <div class="grid-wrapper tiny bevel-in">
+              <table class="win98-grid" id="gridInflowSub">
+                <thead>
+                  <tr>
+                    <th>청약상태일련번호</th>
+                    <th>청약번호</th>
+                    <th>청약상태</th>
+                    <th>청약상태내용</th>
+                    <th>청약일자</th>
+                    <th>보험시기</th>
+                    <th>보험종기</th>
+                    <th>입력사원</th>
+                    <th>입력일시</th>
+                    <th>수정일시</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="10" class="empty-cell">상단 목록에서 행을 선택하면 상세정보가 표시됩니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 하단 상태바 -->
+    <footer class="win98-statusbar">
+      <div class="status-box bevel-in" id="statusMessage">ⓘ 조회 조건을 입력하고 [조회] 버튼을 클릭하세요.</div>
+      <div class="status-box bevel-in right">[MCT00001] 100%</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- 하단 상태바 -->
+    <footer class="win98-statusbar">
+      <div class="status-box bevel-in" id="statusMessage">ⓘ 조회 조건을 입력하고 [조회] 버튼을 클릭하세요.</div>
+      <div class="status-box bevel-in right">[MCT00001] 100%</div>
+    </footer>
+  </div>
+
+  <!-- 우측 하단 AI 안내 워터마크 -->
+  <div class="ai-watermark">이 페이지는 이해를 돕기 위해 AI를 사용한 페이지입니다.</div>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
+</body>
+</html>
